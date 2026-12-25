@@ -1,0 +1,34 @@
+# Legacy SparkSoft desktop binaries, archives, databases, and client data exports
+/EXE/
+/OLD-EXE/
+/setup-2/
+/vat_Excel/
+/migration/exported_json/
+*.mdb
+*.MDB
+*.exe
+*.EXE
+*.zip
+*.ZIP
+*.rar
+*.RAR
+*.opt
+*.xls
+*.xlsx
+*.bat
+/ALCKAHBP
+
+# Environment variables and build/runtime outputs
+**/.env*
+!**/.env.example
+**/node_modules/
+**/_nm_trash_*/
+**/.next/
+**/out/
+**/build/
+**/coverage/
+**/.vercel/
+**/*.tsbuildinfo
+**/next-env.d.ts
+.DS_Store
+Thumbs.db
