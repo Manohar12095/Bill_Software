@@ -200,7 +200,7 @@ export default function PurchasesPage() {
               >
                 <option value={12}>12 — PURCHASE A/C</option>
                 {data.masters
-                  .filter((m) => m.groupCode === 8)
+                  .filter((m) => m.groupCode === 8 && m.code !== 12)
                   .map((m) => (
                     <option key={m.code} value={m.code}>
                       {m.code} — {m.name}
@@ -258,6 +258,7 @@ export default function PurchasesPage() {
                     </td>
                     <td className="px-2.5 py-1.5">
                       <input
+                        name={`pur-line-unit-${idx}`}
                         aria-label={`Line ${idx + 1} Unit`}
                         value={l.units}
                         onChange={(e) =>
@@ -268,6 +269,7 @@ export default function PurchasesPage() {
                     </td>
                     <td className="px-2.5 py-1.5">
                       <input
+                        name={`pur-line-qty-${idx}`}
                         aria-label={`Line ${idx + 1} Quantity`}
                         type="number"
                         step="0.001"
@@ -282,6 +284,7 @@ export default function PurchasesPage() {
                     </td>
                     <td className="px-2.5 py-1.5">
                       <input
+                        name={`pur-line-rate-${idx}`}
                         aria-label={`Line ${idx + 1} Rate`}
                         type="number"
                         step="0.01"

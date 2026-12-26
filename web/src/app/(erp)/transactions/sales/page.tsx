@@ -338,6 +338,7 @@ export default function SalesBillingPage() {
                   <option value="C">Cash (C)</option>
                 </select>
                 <select
+                  name="sal-cst-bill"
                   aria-label="CST Interstate Flag"
                   value={cstBill}
                   onChange={(e) => setCstBill(e.target.value as 'Y' | 'N')}
@@ -413,6 +414,7 @@ export default function SalesBillingPage() {
                       </td>
                       <td className="px-2.5 py-1.5">
                         <select
+                          name={`sal-line-unit-${idx}`}
                           aria-label={`Line ${idx + 1} Unit`}
                           value={line.cp}
                           onChange={(e) => updateLine(idx, { cp: e.target.value as 'C' | 'P' })}
@@ -424,6 +426,7 @@ export default function SalesBillingPage() {
                       </td>
                       <td className="px-2.5 py-1.5">
                         <input
+                          name={`sal-line-qty-${idx}`}
                           aria-label={`Line ${idx + 1} Quantity`}
                           type="number"
                           min={1}
@@ -434,6 +437,7 @@ export default function SalesBillingPage() {
                       </td>
                       <td className="px-2.5 py-1.5">
                         <input
+                          name={`sal-line-rate-${idx}`}
                           aria-label={`Line ${idx + 1} Rate`}
                           type="number"
                           step="0.01"
@@ -533,8 +537,10 @@ export default function SalesBillingPage() {
                 />
               </div>
               <div className="flex items-end pb-1.5">
-                <label className="flex items-center gap-2 font-semibold text-slate-700">
+                <label htmlFor="sal-roundoff" className="flex items-center gap-2 font-semibold text-slate-700">
                   <input
+                    id="sal-roundoff"
+                    name="roundoff"
                     type="checkbox"
                     checked={roundoff === 'Y'}
                     onChange={(e) => setRoundoff(e.target.checked ? 'Y' : 'N')}

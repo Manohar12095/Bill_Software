@@ -327,6 +327,7 @@ export function ErpProvider({ children }: { children: React.ReactNode }) {
             <div className="border-b border-slate-200 p-3">
               <input
                 autoFocus
+                name="lookup-query"
                 aria-label="Filter lookup records"
                 value={lookupQuery}
                 onChange={(e) => setLookupQuery(e.target.value)}

@@ -101,6 +101,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [pathname]);
+
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
@@ -231,7 +235,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="flex flex-1">
         {/* Sidebar Navigation */}
         <aside
-          className={`fixed inset-y-14 left-0 z-20 w-64 transform border-r border-slate-200 bg-white transition-transform duration-150 lg:static lg:translate-x-0 print:hidden ${
+          className={`fixed inset-y-14 left-0 z-20 w-64 transform border-r border-slate-200 bg-white transition-transform duration-150 lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:translate-x-0 print:hidden ${
             sidebarOpen ? 'translate-x-0 shadow-xl' : '-translate-x-full'
           }`}
         >
@@ -352,6 +356,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Search className="h-4 w-4 text-slate-500" aria-hidden="true" />
               <input
                 autoFocus
+                name="quick-jump-query"
                 aria-label="Jump to module or legacy VB form name"
                 value={paletteQuery}
                 onChange={(e) => setPaletteQuery(e.target.value)}

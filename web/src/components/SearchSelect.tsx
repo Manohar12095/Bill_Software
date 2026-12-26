@@ -101,6 +101,7 @@ export function SearchSelect({
           <div className="border-b border-slate-100 p-2">
             <input
               autoFocus
+              name={`${triggerId}-filter`}
               aria-label={label ? `Search ${label}` : 'Search options'}
               value={filter}
               onChange={(e) => setFilter(e.target.value)}

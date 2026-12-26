@@ -332,6 +332,7 @@ export default function DayBookPage() {
           <div className="flex items-center justify-between">
             <span className="font-bold text-slate-800 uppercase">Balanced Journal Entry (`PL`)</span>
             <input
+              name="journal-date"
               aria-label="Journal Voucher Date"
               type="date"
               value={jDate}
@@ -355,6 +356,7 @@ export default function DayBookPage() {
                 </div>
                 <div className="col-span-2">
                   <select
+                    name={`journal-dc-${idx}`}
                     aria-label={`Line ${idx + 1} Dr or Cr`}
                     value={l.dc}
                     onChange={(e) =>
@@ -370,6 +372,7 @@ export default function DayBookPage() {
                 </div>
                 <div className="col-span-2">
                   <input
+                    name={`journal-amt-${idx}`}
                     aria-label={`Line ${idx + 1} Amount`}
                     type="number"
                     step="0.01"
@@ -385,6 +388,7 @@ export default function DayBookPage() {
                 </div>
                 <div className="col-span-3">
                   <input
+                    name={`journal-part-${idx}`}
                     aria-label={`Line ${idx + 1} Narration`}
                     value={l.part}
                     onChange={(e) =>

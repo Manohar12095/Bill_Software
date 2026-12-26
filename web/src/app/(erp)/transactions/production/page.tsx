@@ -173,6 +173,7 @@ export default function ProductionPage() {
             <div className="flex items-center justify-between">
               <span className="font-bold text-slate-800 uppercase">Record FG Packing</span>
               <input
+                name="pack-date"
                 aria-label="Packing Date"
                 type="date"
                 value={packDate}
@@ -298,6 +299,7 @@ export default function ProductionPage() {
             <div className="flex items-center justify-between">
               <span className="font-bold text-slate-800 uppercase">Raw Material Issue / Consumption</span>
               <input
+                name="con-date"
                 aria-label="Consumption Date"
                 type="date"
                 value={conDate}

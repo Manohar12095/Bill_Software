@@ -499,6 +499,7 @@ function MasterPageInner() {
             <div className="flex items-center gap-2 border-b border-slate-200 p-3">
               <Search className="h-4 w-4 text-slate-500" aria-hidden="true" />
               <input
+                name="master-account-search"
                 aria-label="Filter accounts by code, name, city, or TIN"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -702,6 +703,7 @@ function MasterPageInner() {
             <div className="flex items-center gap-2 border-b border-slate-200 p-3">
               <Search className="h-4 w-4 text-slate-500" aria-hidden="true" />
               <input
+                name="master-item-search"
                 aria-label="Search FG items by code, part no, or name"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}

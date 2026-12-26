@@ -191,6 +191,7 @@ export default function StockReportsPage() {
           <div className="flex flex-1 items-center gap-2">
             <Search className="h-4 w-4 text-slate-500" aria-hidden="true" />
             <input
+              name="stock-filter-query"
               aria-label="Filter items by code, part no, or name"
               value={q}
               onChange={(e) => setQ(e.target.value)}
@@ -201,6 +202,7 @@ export default function StockReportsPage() {
           {tab === 'fg' ? (
             <>
               <select
+                name="stock-filter-cat"
                 aria-label="Filter by stock category"
                 value={catCode}
                 onChange={(e) => setCatCode(e.target.value)}

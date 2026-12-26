@@ -6,15 +6,23 @@ import { useErp } from '@/components/ErpContext';
 
 export default function UtilityPage() {
   const { data, refresh } = useErp();
-  const [newLabel, setNewLabel] = useState('2023-2024');
-  const [newFrom, setNewFrom] = useState('2023-04-01');
-  const [newTo, setNewTo] = useState('2024-03-31');
+  const [newLabelOverride, setNewLabelOverride] = useState<string | null>(null);
+  const [newFromOverride, setNewFromOverride] = useState<string | null>(null);
+  const [newToOverride, setNewToOverride] = useState<string | null>(null);
   const [delKind, setDelKind] = useState<'packing' | 'fg_purchase'>('packing');
   const [delNo, setDelNo] = useState('');
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
 
   if (!data) return null;
+
+  const endYearNum = Number((data.ctx.fiscalToDate || '2023-03-31').slice(0, 4)) || 2023;
+  const newLabel = newLabelOverride ?? `${endYearNum}-${endYearNum + 1}`;
+  const newFrom = newFromOverride ?? `${endYearNum}-04-01`;
+  const newTo = newToOverride ?? `${endYearNum + 1}-03-31`;
+  const setNewLabel = setNewLabelOverride;
+  const setNewFrom = setNewFromOverride;
+  const setNewTo = setNewToOverride;
 
   const runRollover = async (e: React.FormEvent) => {
     e.preventDefault();

@@ -210,7 +210,7 @@ function LoginWorkspaceInner() {
   const currentCompany = companies.find((c) => c.companyId === selectedCompanyId);
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-slate-950 via-slate-900 to-indigo-950 flex items-center justify-center p-4 sm:p-8">
+    <main className="min-h-screen bg-linear-to-br from-slate-950 via-slate-900 to-indigo-950 flex items-center justify-center p-4 sm:p-8">
       <div className="grid w-full max-w-5xl overflow-hidden rounded-2xl border border-slate-800 bg-white shadow-2xl md:grid-cols-5">
         {/* Left Feature Column */}
         <div className="flex flex-col justify-between bg-slate-900 p-7 text-slate-100 md:col-span-2">
@@ -291,10 +291,12 @@ function LoginWorkspaceInner() {
                   <label htmlFor="login-email" className="block text-xs font-semibold text-slate-700">Email Address</label>
                   <div className="relative mt-1">
                     <Mail className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" aria-hidden="true" />
-                    <input
-                      id="login-email"
-                      type="email"
-                      required
+                      <input
+                        id="login-email"
+                        name="email"
+                        autoComplete="email"
+                        type="email"
+                        required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="operator@company.com"
@@ -308,10 +310,12 @@ function LoginWorkspaceInner() {
                     <label htmlFor="login-password" className="block text-xs font-semibold text-slate-700">Password</label>
                     <div className="relative mt-1">
                       <Lock className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" aria-hidden="true" />
-                      <input
-                        id="login-password"
-                        type="password"
-                        required
+                        <input
+                          id="login-password"
+                          name="password"
+                          autoComplete={authMode === 'signup' ? 'new-password' : 'current-password'}
+                          type="password"
+                          required
                         minLength={6}
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
@@ -384,7 +388,7 @@ function LoginWorkspaceInner() {
                       >
                         {companies.map((c) => (
                           <option key={c.companyId} value={c.companyId}>
-                            {c.companyName} ({c.role})
+                            #{c.companyId} — {c.companyName} ({c.role})
                           </option>
                         ))}
                       </select>
@@ -407,8 +411,10 @@ function LoginWorkspaceInner() {
                   </div>
 
                   <div className="flex items-center justify-between pt-1">
-                    <label className="flex items-center gap-2 text-xs font-medium text-slate-700">
+                    <label htmlFor="est-flag-toggle" className="flex items-center gap-2 text-xs font-medium text-slate-700">
                       <input
+                        id="est-flag-toggle"
+                        name="estFlag"
                         type="checkbox"
                         checked={estFlag === 'Y'}
                         onChange={(e) => setEstFlag(e.target.checked ? 'Y' : 'N')}
@@ -437,6 +443,8 @@ function LoginWorkspaceInner() {
                   </p>
                   <div className="grid gap-3 sm:grid-cols-2">
                     <select
+                      id="claim-company-select"
+                      name="claimCompanyId"
                       aria-label="Select unlinked legacy company to claim"
                       value={claimTargetId}
                       onChange={(e) => setClaimTargetId(Number(e.target.value))}
@@ -449,6 +457,9 @@ function LoginWorkspaceInner() {
                       ))}
                     </select>
                     <input
+                      id="claim-company-password"
+                      name="claimPassword"
+                      autoComplete="off"
                       aria-label="Legacy Company Lock Password"
                       type="password"
                       value={claimPassword}
@@ -480,6 +491,8 @@ function LoginWorkspaceInner() {
                   <form onSubmit={handleCreateCompany} className="mt-3 grid gap-3 rounded-xl border border-slate-200 p-4 sm:grid-cols-3">
                     <input
                       required
+                      id="new-company-name"
+                      name="newCompanyName"
                       aria-label="New Company Name"
                       value={newCompName}
                       onChange={(e) => setNewCompName(e.target.value)}
@@ -487,6 +500,8 @@ function LoginWorkspaceInner() {
                       className="rounded-lg border border-slate-300 px-3 py-2 text-xs sm:col-span-2"
                     />
                     <input
+                      id="new-company-city"
+                      name="newCompanyCity"
                       aria-label="City"
                       value={newCompCity}
                       onChange={(e) => setNewCompCity(e.target.value)}
@@ -494,6 +509,8 @@ function LoginWorkspaceInner() {
                       className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
                     />
                     <input
+                      id="new-company-year"
+                      name="newCompanyYear"
                       aria-label="Account Year"
                       value={newCompYear}
                       onChange={(e) => setNewCompYear(e.target.value)}
@@ -514,7 +531,7 @@ function LoginWorkspaceInner() {
           )}
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 

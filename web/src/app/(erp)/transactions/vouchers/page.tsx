@@ -123,7 +123,9 @@ export default function VouchersPage() {
 
   const cashBankAccounts = useMemo(
     () =>
-      (data?.masters ?? []).filter((m) => m.subGroupCode === 4 || m.subGroupCode === 5 || m.code === 1),
+      (data?.masters ?? []).filter(
+        (m) => (m.subGroupCode === 4 || m.subGroupCode === 5) && m.code !== 1,
+      ),
     [data?.masters],
   );
 

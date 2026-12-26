@@ -130,6 +130,7 @@ export default function VatReportsPage() {
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3 text-xs">
         <div className="flex gap-3">
           <input
+            name="vat-from-date"
             aria-label="VAT Report From Date"
             type="date"
             value={fromDate}
@@ -137,6 +138,7 @@ export default function VatReportsPage() {
             className="rounded border border-slate-300 px-2.5 py-1 font-mono"
           />
           <input
+            name="vat-to-date"
             aria-label="VAT Report To Date"
             type="date"
             value={toDate}
@@ -314,6 +316,7 @@ export default function VatReportsPage() {
             <div className="font-bold uppercase text-slate-800">Add Form XX / JJ Transit Dispatch</div>
             <input
               required
+              name="form-xx-no"
               aria-label="Form XX No"
               value={fxNo}
               onChange={(e) => setFxNo(e.target.value)}
@@ -322,6 +325,7 @@ export default function VatReportsPage() {
             />
             <input
               required
+              name="form-xx-billno"
               aria-label="Bill No"
               value={fxBill}
               onChange={(e) => setFxBill(e.target.value)}
@@ -330,6 +334,7 @@ export default function VatReportsPage() {
             />
             <div className="grid grid-cols-2 gap-2">
               <input
+                name="form-xx-qty"
                 aria-label="Form XX Quantity"
                 type="number"
                 value={fxQty}
@@ -338,6 +343,7 @@ export default function VatReportsPage() {
                 className="rounded border border-slate-300 px-3 py-1.5 font-mono"
               />
               <input
+                name="form-xx-amount"
                 aria-label="Form XX Amount"
                 type="number"
                 step="0.01"
@@ -387,6 +393,7 @@ export default function VatReportsPage() {
           >
             <div className="font-bold uppercase text-slate-800">Add VAT Adjustment Journal</div>
             <input
+              name="vat-journal-type"
               aria-label="VAT Adjustment Type"
               value={vjAdj}
               onChange={(e) => setVjAdj(e.target.value)}
@@ -394,6 +401,7 @@ export default function VatReportsPage() {
             />
             <div className="grid grid-cols-2 gap-2">
               <input
+                name="vat-journal-in"
                 aria-label="Input Credit Adjustment"
                 type="number"
                 step="0.01"
@@ -403,6 +411,7 @@ export default function VatReportsPage() {
                 className="rounded border border-slate-300 px-3 py-1.5 font-mono"
               />
               <input
+                name="vat-journal-out"
                 aria-label="Output Tax Adjustment"
                 type="number"
                 step="0.01"
