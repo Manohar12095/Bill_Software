@@ -377,8 +377,9 @@ function MasterPageInner() {
             </div>
             <div className="grid grid-cols-2 gap-2.5 text-xs">
               <div className="col-span-2">
-                <label className="font-semibold text-slate-700">Account Name *</label>
+                <label htmlFor="mas-acc-name" className="font-semibold text-slate-700">Account Name *</label>
                 <input
+                  id="mas-acc-name"
                   required
                   value={accForm.name}
                   onChange={(e) => setAccForm({ ...accForm, name: e.target.value })}
@@ -386,8 +387,9 @@ function MasterPageInner() {
                 />
               </div>
               <div className="col-span-2">
-                <label className="font-semibold text-slate-700">Sub-Group</label>
+                <label htmlFor="mas-acc-sub" className="font-semibold text-slate-700">Sub-Group</label>
                 <select
+                  id="mas-acc-sub"
                   value={accForm.subGroupCode}
                   onChange={(e) => setAccForm({ ...accForm, subGroupCode: Number(e.target.value) })}
                   className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5"
@@ -400,24 +402,27 @@ function MasterPageInner() {
                 </select>
               </div>
               <div>
-                <label className="font-semibold text-slate-700">Address Line 1</label>
+                <label htmlFor="mas-acc-addr1" className="font-semibold text-slate-700">Address Line 1</label>
                 <input
+                  id="mas-acc-addr1"
                   value={accForm.address1}
                   onChange={(e) => setAccForm({ ...accForm, address1: e.target.value })}
                   className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5"
                 />
               </div>
               <div>
-                <label className="font-semibold text-slate-700">City</label>
+                <label htmlFor="mas-acc-city" className="font-semibold text-slate-700">City</label>
                 <input
+                  id="mas-acc-city"
                   value={accForm.city}
                   onChange={(e) => setAccForm({ ...accForm, city: e.target.value })}
                   className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5"
                 />
               </div>
               <div>
-                <label className="font-semibold text-slate-700">Area</label>
+                <label htmlFor="mas-acc-area" className="font-semibold text-slate-700">Area</label>
                 <select
+                  id="mas-acc-area"
                   value={accForm.areaCode}
                   onChange={(e) => setAccForm({ ...accForm, areaCode: Number(e.target.value) })}
                   className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5"
@@ -431,16 +436,18 @@ function MasterPageInner() {
                 </select>
               </div>
               <div>
-                <label className="font-semibold text-slate-700">TIN / GSTIN</label>
+                <label htmlFor="mas-acc-tin" className="font-semibold text-slate-700">TIN / GSTIN</label>
                 <input
+                  id="mas-acc-tin"
                   value={accForm.tinNo}
                   onChange={(e) => setAccForm({ ...accForm, tinNo: e.target.value })}
                   className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5"
                 />
               </div>
               <div>
-                <label className="font-semibold text-slate-700">Opening Balance</label>
+                <label htmlFor="mas-acc-opbal" className="font-semibold text-slate-700">Opening Balance</label>
                 <input
+                  id="mas-acc-opbal"
                   type="number"
                   step="0.01"
                   value={accForm.opBal}
@@ -449,8 +456,9 @@ function MasterPageInner() {
                 />
               </div>
               <div>
-                <label className="font-semibold text-slate-700">Dr / Cr</label>
+                <label htmlFor="mas-acc-dc" className="font-semibold text-slate-700">Dr / Cr</label>
                 <select
+                  id="mas-acc-dc"
                   value={accForm.opBalDc}
                   onChange={(e) => setAccForm({ ...accForm, opBalDc: e.target.value as 'D' | 'C' })}
                   className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5"
@@ -460,16 +468,18 @@ function MasterPageInner() {
                 </select>
               </div>
               <div>
-                <label className="font-semibold text-slate-700">Phone</label>
+                <label htmlFor="mas-acc-phone" className="font-semibold text-slate-700">Phone</label>
                 <input
+                  id="mas-acc-phone"
                   value={accForm.phoneOff}
                   onChange={(e) => setAccForm({ ...accForm, phoneOff: e.target.value })}
                   className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5"
                 />
               </div>
               <div>
-                <label className="font-semibold text-slate-700">Email</label>
+                <label htmlFor="mas-acc-email" className="font-semibold text-slate-700">Email</label>
                 <input
+                  id="mas-acc-email"
                   value={accForm.email}
                   onChange={(e) => setAccForm({ ...accForm, email: e.target.value })}
                   className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5"
@@ -487,8 +497,9 @@ function MasterPageInner() {
 
           <div className="rounded-xl border border-slate-200 bg-white lg:col-span-3">
             <div className="flex items-center gap-2 border-b border-slate-200 p-3">
-              <Search className="h-4 w-4 text-slate-400" />
+              <Search className="h-4 w-4 text-slate-500" aria-hidden="true" />
               <input
+                aria-label="Filter accounts by code, name, city, or TIN"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Filter 799+ accounts by code, name, city, or TIN..."
@@ -535,7 +546,7 @@ function MasterPageInner() {
                       <td className="px-3 py-2 font-mono text-slate-500">{m.code}</td>
                       <td className="px-3 py-2 font-medium text-slate-900">
                         {m.name}
-                        <div className="text-[10px] text-slate-400">
+                        <div className="text-[10px] text-slate-500">
                           {subMap.get(m.subGroupCode ?? 0)?.subGroupName || 'General'}
                         </div>
                       </td>
@@ -549,13 +560,14 @@ function MasterPageInner() {
                       <td className="px-2 py-2">
                         <button
                           type="button"
+                          aria-label={`Delete account ${m.name}`}
                           onClick={(e) => {
                             e.stopPropagation();
                             void handleDelete('accounts', m.code);
                           }}
-                          className="rounded p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                          className="rounded p-1 text-slate-600 hover:bg-rose-50 hover:text-rose-600"
                         >
-                          <Trash2 className="h-3.5 w-3.5" />
+                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
                       </td>
                     </tr>
@@ -580,8 +592,9 @@ function MasterPageInner() {
             </div>
             <div className="grid grid-cols-2 gap-2.5 text-xs">
               <div className="col-span-2">
-                <label className="font-semibold text-slate-700">Item Name *</label>
+                <label htmlFor="mas-itm-name" className="font-semibold text-slate-700">Item Name *</label>
                 <input
+                  id="mas-itm-name"
                   required
                   value={itemForm.itemName}
                   onChange={(e) => setItemForm({ ...itemForm, itemName: e.target.value })}
@@ -589,16 +602,18 @@ function MasterPageInner() {
                 />
               </div>
               <div>
-                <label className="font-semibold text-slate-700">Part No</label>
+                <label htmlFor="mas-itm-partno" className="font-semibold text-slate-700">Part No</label>
                 <input
+                  id="mas-itm-partno"
                   value={itemForm.partNo}
                   onChange={(e) => setItemForm({ ...itemForm, partNo: e.target.value })}
                   className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5"
                 />
               </div>
               <div>
-                <label className="font-semibold text-slate-700">Category</label>
+                <label htmlFor="mas-itm-cat" className="font-semibold text-slate-700">Category</label>
                 <select
+                  id="mas-itm-cat"
                   value={itemForm.catCode}
                   onChange={(e) => setItemForm({ ...itemForm, catCode: Number(e.target.value) })}
                   className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5"
@@ -612,8 +627,9 @@ function MasterPageInner() {
                 </select>
               </div>
               <div>
-                <label className="font-semibold text-slate-700">Case Unit Multiplier</label>
+                <label htmlFor="mas-itm-unit" className="font-semibold text-slate-700">Case Unit Multiplier</label>
                 <input
+                  id="mas-itm-unit"
                   type="number"
                   min={1}
                   value={itemForm.unit}
@@ -622,16 +638,18 @@ function MasterPageInner() {
                 />
               </div>
               <div>
-                <label className="font-semibold text-slate-700">Unit Name</label>
+                <label htmlFor="mas-itm-unitname" className="font-semibold text-slate-700">Unit Name</label>
                 <input
+                  id="mas-itm-unitname"
                   value={itemForm.unitName}
                   onChange={(e) => setItemForm({ ...itemForm, unitName: e.target.value })}
                   className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5"
                 />
               </div>
               <div>
-                <label className="font-semibold text-slate-700">Sales Rate (₹)</label>
+                <label htmlFor="mas-itm-salrate" className="font-semibold text-slate-700">Sales Rate (₹)</label>
                 <input
+                  id="mas-itm-salrate"
                   type="number"
                   step="0.01"
                   value={itemForm.salRate}
@@ -640,8 +658,9 @@ function MasterPageInner() {
                 />
               </div>
               <div>
-                <label className="font-semibold text-slate-700">Valuation Rate (`Xrate`)</label>
+                <label htmlFor="mas-itm-xrate" className="font-semibold text-slate-700">Valuation Rate (`Xrate`)</label>
                 <input
+                  id="mas-itm-xrate"
                   type="number"
                   step="0.01"
                   value={itemForm.xrate}
@@ -650,8 +669,9 @@ function MasterPageInner() {
                 />
               </div>
               <div>
-                <label className="font-semibold text-slate-700">Opening Pieces</label>
+                <label htmlFor="mas-itm-opqty" className="font-semibold text-slate-700">Opening Pieces</label>
                 <input
+                  id="mas-itm-opqty"
                   type="number"
                   value={itemForm.opqty}
                   onChange={(e) => setItemForm({ ...itemForm, opqty: Number(e.target.value) })}
@@ -659,8 +679,9 @@ function MasterPageInner() {
                 />
               </div>
               <div>
-                <label className="font-semibold text-slate-700">Reorder Level (`PurQty`)</label>
+                <label htmlFor="mas-itm-purqty" className="font-semibold text-slate-700">Reorder Level (`PurQty`)</label>
                 <input
+                  id="mas-itm-purqty"
                   type="number"
                   value={itemForm.purQty}
                   onChange={(e) => setItemForm({ ...itemForm, purQty: Number(e.target.value) })}
@@ -679,8 +700,9 @@ function MasterPageInner() {
 
           <div className="rounded-xl border border-slate-200 bg-white lg:col-span-3">
             <div className="flex items-center gap-2 border-b border-slate-200 p-3">
-              <Search className="h-4 w-4 text-slate-400" />
+              <Search className="h-4 w-4 text-slate-500" aria-hidden="true" />
               <input
+                aria-label="Search FG items by code, part no, or name"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search 400+ FG items by code, part no, or name..."
@@ -750,8 +772,9 @@ function MasterPageInner() {
             </div>
             <div className="space-y-2.5 text-xs">
               <div>
-                <label className="font-semibold text-slate-700">Material Name *</label>
+                <label htmlFor="mas-mat-name" className="font-semibold text-slate-700">Material Name *</label>
                 <input
+                  id="mas-mat-name"
                   required
                   value={matForm.itemName}
                   onChange={(e) => setMatForm({ ...matForm, itemName: e.target.value })}
@@ -760,8 +783,9 @@ function MasterPageInner() {
               </div>
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="font-semibold text-slate-700">Opening Qty</label>
+                  <label htmlFor="mas-mat-op1" className="font-semibold text-slate-700">Opening Qty</label>
                   <input
+                    id="mas-mat-op1"
                     type="number"
                     step="0.001"
                     value={matForm.opqty}
@@ -770,8 +794,9 @@ function MasterPageInner() {
                   />
                 </div>
                 <div>
-                  <label className="font-semibold text-slate-700">Opening Alt Qty</label>
+                  <label htmlFor="mas-mat-op2" className="font-semibold text-slate-700">Opening Alt Qty</label>
                   <input
+                    id="mas-mat-op2"
                     type="number"
                     step="0.001"
                     value={matForm.opqty1}
@@ -843,8 +868,9 @@ function MasterPageInner() {
             </h2>
             <div className="grid gap-3 text-xs sm:grid-cols-2">
               <div>
-                <label className="font-semibold text-slate-700">Master Type</label>
+                <label htmlFor="mas-dict-kind" className="font-semibold text-slate-700">Master Type</label>
                 <select
+                  id="mas-dict-kind"
                   value={dictKind}
                   onChange={(e) => setDictKind(e.target.value as typeof dictKind)}
                   className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5"
@@ -859,8 +885,9 @@ function MasterPageInner() {
                 </select>
               </div>
               <div>
-                <label className="font-semibold text-slate-700">Name / Label *</label>
+                <label htmlFor="mas-dict-name" className="font-semibold text-slate-700">Name / Label *</label>
                 <input
+                  id="mas-dict-name"
                   required
                   value={dictName}
                   onChange={(e) => setDictName(e.target.value)}
@@ -870,16 +897,18 @@ function MasterPageInner() {
               {dictKind === 'sales_taxes' || dictKind === 'purchase_taxes' ? (
                 <>
                   <div>
-                    <label className="font-semibold text-slate-700">Tax %</label>
+                    <label htmlFor="mas-dict-taxper" className="font-semibold text-slate-700">Tax %</label>
                     <input
+                      id="mas-dict-taxper"
                       value={dictTaxPer}
                       onChange={(e) => setDictTaxPer(e.target.value)}
                       className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-mono"
                     />
                   </div>
                   <div>
-                    <label className="font-semibold text-slate-700">Posting Account Code</label>
+                    <label htmlFor="mas-dict-ledger" className="font-semibold text-slate-700">Posting Account Code</label>
                     <input
+                      id="mas-dict-ledger"
                       value={dictLedgerCode}
                       onChange={(e) => setDictLedgerCode(e.target.value)}
                       className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-mono"
@@ -888,8 +917,9 @@ function MasterPageInner() {
                 </>
               ) : (
                 <div className="sm:col-span-2">
-                  <label className="font-semibold text-slate-700">Prefix / Kind / Code (optional)</label>
+                  <label htmlFor="mas-dict-extra" className="font-semibold text-slate-700">Prefix / Kind / Code (optional)</label>
                   <input
+                    id="mas-dict-extra"
                     value={dictExtra}
                     onChange={(e) => setDictExtra(e.target.value)}
                     className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5"
@@ -953,56 +983,63 @@ function MasterPageInner() {
           <h2 className="text-sm font-bold text-slate-900">Company Master (`FrmComMas`)</h2>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="sm:col-span-2">
-              <label className="font-semibold text-slate-700">Company Name</label>
+              <label htmlFor="mas-comp-name" className="font-semibold text-slate-700">Company Name</label>
               <input
+                id="mas-comp-name"
                 value={compForm.companyName}
                 onChange={(e) => setCompForm({ ...compForm, companyName: e.target.value })}
                 className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5"
               />
             </div>
             <div>
-              <label className="font-semibold text-slate-700">Address 1</label>
+              <label htmlFor="mas-comp-addr1" className="font-semibold text-slate-700">Address 1</label>
               <input
+                id="mas-comp-addr1"
                 value={compForm.address1}
                 onChange={(e) => setCompForm({ ...compForm, address1: e.target.value })}
                 className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5"
               />
             </div>
             <div>
-              <label className="font-semibold text-slate-700">City</label>
+              <label htmlFor="mas-comp-city" className="font-semibold text-slate-700">City</label>
               <input
+                id="mas-comp-city"
                 value={compForm.city}
                 onChange={(e) => setCompForm({ ...compForm, city: e.target.value })}
                 className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5"
               />
             </div>
             <div>
-              <label className="font-semibold text-slate-700">RC / TIN No</label>
+              <label htmlFor="mas-comp-rc" className="font-semibold text-slate-700">RC / TIN No</label>
               <input
+                id="mas-comp-rc"
                 value={compForm.rcNo}
                 onChange={(e) => setCompForm({ ...compForm, rcNo: e.target.value })}
                 className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5"
               />
             </div>
             <div>
-              <label className="font-semibold text-slate-700">CST No</label>
+              <label htmlFor="mas-comp-cst" className="font-semibold text-slate-700">CST No</label>
               <input
+                id="mas-comp-cst"
                 value={compForm.cstNo}
                 onChange={(e) => setCompForm({ ...compForm, cstNo: e.target.value })}
                 className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5"
               />
             </div>
             <div>
-              <label className="font-semibold text-slate-700">Phone</label>
+              <label htmlFor="mas-comp-phone" className="font-semibold text-slate-700">Phone</label>
               <input
+                id="mas-comp-phone"
                 value={compForm.phone}
                 onChange={(e) => setCompForm({ ...compForm, phone: e.target.value })}
                 className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5"
               />
             </div>
             <div>
-              <label className="font-semibold text-slate-700">Email</label>
+              <label htmlFor="mas-comp-email" className="font-semibold text-slate-700">Email</label>
               <input
+                id="mas-comp-email"
                 value={compForm.email}
                 onChange={(e) => setCompForm({ ...compForm, email: e.target.value })}
                 className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5"

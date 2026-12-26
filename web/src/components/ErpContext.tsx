@@ -144,14 +144,32 @@ export function ErpProvider({ children }: { children: React.ReactNode }) {
   const [lookupQuery, setLookupQuery] = useState('');
 
   const fetchBootstrapJson = useCallback(async () => {
-    const res = await fetch('/api/erp/bootstrap', { cache: 'no-store' });
-    if (res.status === 401 || res.status === 403) {
-      router.replace('/login');
-      return null;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 25_000);
+    try {
+      const res = await fetch('/api/erp/bootstrap', {
+        cache: 'no-store',
+        signal: controller.signal,
+      });
+      if (res.status === 401) {
+        router.replace('/login');
+        return null;
+      }
+      if (res.status === 403) {
+        router.replace('/login?step=company');
+        return null;
+      }
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || 'Failed to load ERP workspace');
+      return json as ErpBootstrapData;
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') {
+        throw new Error('Workspace request timed out. Please retry.');
+      }
+      throw err;
+    } finally {
+      clearTimeout(timer);
     }
-    const json = await res.json();
-    if (!res.ok) throw new Error(json.error || 'Failed to load ERP workspace');
-    return json as ErpBootstrapData;
   }, [router]);
 
   const refresh = useCallback(async () => {
@@ -277,7 +295,12 @@ export function ErpProvider({ children }: { children: React.ReactNode }) {
       {children}
       <PrintPreviewModal doc={printDoc} onClose={() => setPrintDoc(null)} />
       {lookupState ? (
-        <div className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/55 pt-20 p-4 backdrop-blur-xs">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Quick Lookup"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/55 pt-20 p-4 backdrop-blur-xs"
+        >
           <div className="w-full max-w-2xl overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-4 py-3">
               <div className="flex items-center gap-2">
@@ -296,7 +319,7 @@ export function ErpProvider({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setLookupState(null)}
-                className="text-xs font-medium text-slate-500 hover:text-slate-800"
+                className="text-xs font-medium text-slate-600 hover:text-slate-900"
               >
                 Esc to close
               </button>
@@ -304,6 +327,7 @@ export function ErpProvider({ children }: { children: React.ReactNode }) {
             <div className="border-b border-slate-200 p-3">
               <input
                 autoFocus
+                aria-label="Filter lookup records"
                 value={lookupQuery}
                 onChange={(e) => setLookupQuery(e.target.value)}
                 onKeyDown={(e) => {

@@ -130,12 +130,14 @@ export default function VatReportsPage() {
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3 text-xs">
         <div className="flex gap-3">
           <input
+            aria-label="VAT Report From Date"
             type="date"
             value={fromDate}
             onChange={(e) => setFromDate(e.target.value)}
             className="rounded border border-slate-300 px-2.5 py-1 font-mono"
           />
           <input
+            aria-label="VAT Report To Date"
             type="date"
             value={toDate}
             onChange={(e) => setToDate(e.target.value)}
@@ -312,6 +314,7 @@ export default function VatReportsPage() {
             <div className="font-bold uppercase text-slate-800">Add Form XX / JJ Transit Dispatch</div>
             <input
               required
+              aria-label="Form XX No"
               value={fxNo}
               onChange={(e) => setFxNo(e.target.value)}
               placeholder="Form XX No"
@@ -319,6 +322,7 @@ export default function VatReportsPage() {
             />
             <input
               required
+              aria-label="Bill No"
               value={fxBill}
               onChange={(e) => setFxBill(e.target.value)}
               placeholder="Bill No"
@@ -326,6 +330,7 @@ export default function VatReportsPage() {
             />
             <div className="grid grid-cols-2 gap-2">
               <input
+                aria-label="Form XX Quantity"
                 type="number"
                 value={fxQty}
                 onChange={(e) => setFxQty(Number(e.target.value))}
@@ -333,6 +338,7 @@ export default function VatReportsPage() {
                 className="rounded border border-slate-300 px-3 py-1.5 font-mono"
               />
               <input
+                aria-label="Form XX Amount"
                 type="number"
                 step="0.01"
                 value={fxAmt}
@@ -381,12 +387,14 @@ export default function VatReportsPage() {
           >
             <div className="font-bold uppercase text-slate-800">Add VAT Adjustment Journal</div>
             <input
+              aria-label="VAT Adjustment Type"
               value={vjAdj}
               onChange={(e) => setVjAdj(e.target.value)}
               className="w-full rounded border border-slate-300 px-3 py-1.5"
             />
             <div className="grid grid-cols-2 gap-2">
               <input
+                aria-label="Input Credit Adjustment"
                 type="number"
                 step="0.01"
                 value={vjIn}
@@ -395,6 +403,7 @@ export default function VatReportsPage() {
                 className="rounded border border-slate-300 px-3 py-1.5 font-mono"
               />
               <input
+                aria-label="Output Tax Adjustment"
                 type="number"
                 step="0.01"
                 value={vjOut}

@@ -107,7 +107,7 @@ export async function GET(request: Request) {
         ),
       )
       .orderBy(desc(schema.dayBook.date1), desc(schema.dayBook.recNo))
-      .limit(400);
+      .limit(2000);
 
     return NextResponse.json({ rows });
   } catch (err) {

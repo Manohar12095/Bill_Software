@@ -171,8 +171,9 @@ export default function PurchasesPage() {
         <form onSubmit={handleSave} className="space-y-4 rounded-xl border border-slate-200 bg-white p-4 xl:col-span-8">
           <div className="grid gap-3 sm:grid-cols-4 text-xs">
             <div>
-              <label className="font-semibold text-slate-700">Voucher Date</label>
+              <label htmlFor="pur-date" className="font-semibold text-slate-700">Voucher Date</label>
               <input
+                id="pur-date"
                 type="date"
                 value={vouDate}
                 onChange={(e) => setVouDate(e.target.value)}
@@ -180,8 +181,9 @@ export default function PurchasesPage() {
               />
             </div>
             <div>
-              <label className="font-semibold text-slate-700">Supplier Bill No</label>
+              <label htmlFor="pur-billno" className="font-semibold text-slate-700">Supplier Bill No</label>
               <input
+                id="pur-billno"
                 value={billNo}
                 onChange={(e) => setBillNo(e.target.value)}
                 placeholder="Supplier Inv #"
@@ -189,8 +191,9 @@ export default function PurchasesPage() {
               />
             </div>
             <div>
-              <label className="font-semibold text-slate-700">Purchase Ledger</label>
+              <label htmlFor="pur-ledger" className="font-semibold text-slate-700">Purchase Ledger</label>
               <select
+                id="pur-ledger"
                 value={purchaseCode}
                 onChange={(e) => setPurchaseCode(Number(e.target.value))}
                 className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5"
@@ -206,8 +209,9 @@ export default function PurchasesPage() {
               </select>
             </div>
             <div>
-              <label className="font-semibold text-slate-700">Mode</label>
+              <label htmlFor="pur-mode" className="font-semibold text-slate-700">Mode</label>
               <select
+                id="pur-mode"
                 value={mode}
                 onChange={(e) => setMode(e.target.value as 'H' | 'C')}
                 className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5"
@@ -254,6 +258,7 @@ export default function PurchasesPage() {
                     </td>
                     <td className="px-2.5 py-1.5">
                       <input
+                        aria-label={`Line ${idx + 1} Unit`}
                         value={l.units}
                         onChange={(e) =>
                           setLines((prev) => prev.map((x, i) => (i === idx ? { ...x, units: e.target.value } : x)))
@@ -263,6 +268,7 @@ export default function PurchasesPage() {
                     </td>
                     <td className="px-2.5 py-1.5">
                       <input
+                        aria-label={`Line ${idx + 1} Quantity`}
                         type="number"
                         step="0.001"
                         value={l.qty}
@@ -276,6 +282,7 @@ export default function PurchasesPage() {
                     </td>
                     <td className="px-2.5 py-1.5">
                       <input
+                        aria-label={`Line ${idx + 1} Rate`}
                         type="number"
                         step="0.01"
                         value={l.rate}
@@ -311,8 +318,9 @@ export default function PurchasesPage() {
 
           <div className="grid gap-3 border-t border-slate-200 pt-3 sm:grid-cols-5 text-xs">
             <div>
-              <label className="font-semibold text-slate-700">Dis %</label>
+              <label htmlFor="pur-dis" className="font-semibold text-slate-700">Dis %</label>
               <input
+                id="pur-dis"
                 type="number"
                 step="0.01"
                 value={disr}
@@ -321,8 +329,9 @@ export default function PurchasesPage() {
               />
             </div>
             <div>
-              <label className="font-semibold text-slate-700">Tax %</label>
+              <label htmlFor="pur-tax" className="font-semibold text-slate-700">Tax %</label>
               <input
+                id="pur-tax"
                 type="number"
                 step="0.01"
                 value={stPer}
@@ -331,8 +340,9 @@ export default function PurchasesPage() {
               />
             </div>
             <div>
-              <label className="font-semibold text-slate-700">SC %</label>
+              <label htmlFor="pur-sc" className="font-semibold text-slate-700">SC %</label>
               <input
+                id="pur-sc"
                 type="number"
                 step="0.01"
                 value={scPer}
@@ -341,8 +351,9 @@ export default function PurchasesPage() {
               />
             </div>
             <div>
-              <label className="font-semibold text-slate-700">Freight</label>
+              <label htmlFor="pur-frgt" className="font-semibold text-slate-700">Freight</label>
               <input
+                id="pur-frgt"
                 type="number"
                 step="0.01"
                 value={frgt}
@@ -385,14 +396,15 @@ export default function PurchasesPage() {
                   {kind === 'fg' ? (
                     <button
                       type="button"
+                      aria-label={`Delete FG Purchase #${r.vouNo}`}
                       onClick={async () => {
                         if (!confirm(`Delete FG Purchase #${r.vouNo}?`)) return;
                         await fetch(`/api/erp/purchases?kind=fg&vouNo=${r.vouNo}`, { method: 'DELETE' });
                         await Promise.all([loadList(), refresh()]);
                       }}
-                      className="text-slate-400 hover:text-rose-600"
+                      className="text-slate-600 hover:text-rose-600"
                     >
-                      <Trash2 className="h-3.5 w-3.5" />
+                      <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                   ) : null}
                 </div>

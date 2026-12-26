@@ -147,20 +147,37 @@ export async function recalcDayTotFromDate(
   if (prevTot) {
     runningCash = toNum(prevTot.clCash);
   } else {
-    const [cashMaster] = await tx
+    const [firstExisting] = await tx
       .select()
-      .from(schema.masters)
+      .from(schema.dayTot)
       .where(
         and(
-          eq(schema.masters.companyId, companyId),
-          eq(schema.masters.fiscalYearId, fiscalYearId),
-          eq(schema.masters.code, 1),
+          eq(schema.dayTot.companyId, companyId),
+          eq(schema.dayTot.fiscalYearId, fiscalYearId),
+          gte(schema.dayTot.tdate, fromDate),
         ),
       )
+      .orderBy(asc(schema.dayTot.tdate))
       .limit(1);
-    runningCash = cashMaster
-      ? (cashMaster.opBalDc === 'C' ? -1 : 1) * toNum(cashMaster.opBal)
-      : 0;
+
+    if (firstExisting) {
+      runningCash = toNum(firstExisting.opCash);
+    } else {
+      const [cashMaster] = await tx
+        .select()
+        .from(schema.masters)
+        .where(
+          and(
+            eq(schema.masters.companyId, companyId),
+            eq(schema.masters.fiscalYearId, fiscalYearId),
+            eq(schema.masters.code, 1),
+          ),
+        )
+        .limit(1);
+      runningCash = cashMaster
+        ? (cashMaster.opBalDc === 'C' ? -1 : 1) * toNum(cashMaster.opBal)
+        : 0;
+    }
   }
 
   // Delete & rebuild `day_tot` from `fromDate` cleanly

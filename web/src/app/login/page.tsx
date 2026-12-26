@@ -27,7 +27,6 @@ function LoginWorkspaceInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const nextPath = searchParams.get('next') || '/';
-  const forcedStep = searchParams.get('step');
   const errorParam = searchParams.get('error');
 
   const [authMode, setAuthMode] = useState<'signin' | 'signup' | 'magic'>('signin');
@@ -241,7 +240,7 @@ function LoginWorkspaceInner() {
               </div>
             </div>
           </div>
-          <div className="mt-8 border-t border-slate-800 pt-4 text-[11px] text-slate-400">
+          <div className="mt-8 border-t border-slate-800 pt-4 text-[11px] text-slate-300">
             Legacy Parity Guaranteed • Deployed on Vercel &amp; Supabase
           </div>
         </div>
@@ -259,7 +258,7 @@ function LoginWorkspaceInner() {
             </div>
           ) : null}
 
-          {!signedInUser && forcedStep !== 'company' ? (
+          {!signedInUser ? (
             <div>
               <h2 className="text-lg font-bold text-slate-900">Sign in to SparkSoft ERP</h2>
               <p className="mt-1 text-xs text-slate-500">
@@ -289,10 +288,11 @@ function LoginWorkspaceInner() {
 
               <form onSubmit={handleAuthSubmit} className="mt-5 space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">Email Address</label>
+                  <label htmlFor="login-email" className="block text-xs font-semibold text-slate-700">Email Address</label>
                   <div className="relative mt-1">
-                    <Mail className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+                    <Mail className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" aria-hidden="true" />
                     <input
+                      id="login-email"
                       type="email"
                       required
                       value={email}
@@ -305,10 +305,11 @@ function LoginWorkspaceInner() {
 
                 {authMode !== 'magic' ? (
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700">Password</label>
+                    <label htmlFor="login-password" className="block text-xs font-semibold text-slate-700">Password</label>
                     <div className="relative mt-1">
-                      <Lock className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+                      <Lock className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" aria-hidden="true" />
                       <input
+                        id="login-password"
                         type="password"
                         required
                         minLength={6}
@@ -364,8 +365,9 @@ function LoginWorkspaceInner() {
                   </div>
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div>
-                      <label className="block text-xs font-medium text-slate-700">Select Company</label>
+                      <label htmlFor="select-company" className="block text-xs font-medium text-slate-700">Select Company</label>
                       <select
+                        id="select-company"
                         value={selectedCompanyId}
                         onChange={(e) => {
                           const cid = Number(e.target.value);
@@ -388,8 +390,9 @@ function LoginWorkspaceInner() {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-slate-700">Accounting Year</label>
+                      <label htmlFor="select-fy" className="block text-xs font-medium text-slate-700">Accounting Year</label>
                       <select
+                        id="select-fy"
                         value={selectedFyId}
                         onChange={(e) => setSelectedFyId(Number(e.target.value))}
                         className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
@@ -434,6 +437,7 @@ function LoginWorkspaceInner() {
                   </p>
                   <div className="grid gap-3 sm:grid-cols-2">
                     <select
+                      aria-label="Select unlinked legacy company to claim"
                       value={claimTargetId}
                       onChange={(e) => setClaimTargetId(Number(e.target.value))}
                       className="rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm"
@@ -445,6 +449,7 @@ function LoginWorkspaceInner() {
                       ))}
                     </select>
                     <input
+                      aria-label="Legacy Company Lock Password"
                       type="password"
                       value={claimPassword}
                       onChange={(e) => setClaimPassword(e.target.value)}
@@ -475,18 +480,21 @@ function LoginWorkspaceInner() {
                   <form onSubmit={handleCreateCompany} className="mt-3 grid gap-3 rounded-xl border border-slate-200 p-4 sm:grid-cols-3">
                     <input
                       required
+                      aria-label="New Company Name"
                       value={newCompName}
                       onChange={(e) => setNewCompName(e.target.value)}
                       placeholder="Company Name"
                       className="rounded-lg border border-slate-300 px-3 py-2 text-xs sm:col-span-2"
                     />
                     <input
+                      aria-label="City"
                       value={newCompCity}
                       onChange={(e) => setNewCompCity(e.target.value)}
                       placeholder="City"
                       className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
                     />
                     <input
+                      aria-label="Account Year"
                       value={newCompYear}
                       onChange={(e) => setNewCompYear(e.target.value)}
                       placeholder="Account Year (2025-2026)"

@@ -101,8 +101,9 @@ export default function UtilityPage() {
           </p>
           <div className="grid grid-cols-3 gap-3">
             <div>
-              <label className="font-semibold text-slate-700">Target FY Label</label>
+              <label htmlFor="util-fy-label" className="font-semibold text-slate-700">Target FY Label</label>
               <input
+                id="util-fy-label"
                 required
                 value={newLabel}
                 onChange={(e) => setNewLabel(e.target.value)}
@@ -110,8 +111,9 @@ export default function UtilityPage() {
               />
             </div>
             <div>
-              <label className="font-semibold text-slate-700">From Date</label>
+              <label htmlFor="util-fy-from" className="font-semibold text-slate-700">From Date</label>
               <input
+                id="util-fy-from"
                 type="date"
                 value={newFrom}
                 onChange={(e) => setNewFrom(e.target.value)}
@@ -119,8 +121,9 @@ export default function UtilityPage() {
               />
             </div>
             <div>
-              <label className="font-semibold text-slate-700">To Date</label>
+              <label htmlFor="util-fy-to" className="font-semibold text-slate-700">To Date</label>
               <input
+                id="util-fy-to"
                 type="date"
                 value={newTo}
                 onChange={(e) => setNewTo(e.target.value)}
@@ -147,8 +150,9 @@ export default function UtilityPage() {
           </p>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="font-semibold text-slate-700">Record Type</label>
+              <label htmlFor="util-del-kind" className="font-semibold text-slate-700">Record Type</label>
               <select
+                id="util-del-kind"
                 value={delKind}
                 onChange={(e) => setDelKind(e.target.value as 'packing' | 'fg_purchase')}
                 className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5"
@@ -158,8 +162,9 @@ export default function UtilityPage() {
               </select>
             </div>
             <div>
-              <label className="font-semibold text-slate-700">Voucher / Pack No</label>
+              <label htmlFor="util-del-no" className="font-semibold text-slate-700">Voucher / Pack No</label>
               <input
+                id="util-del-no"
                 type="number"
                 required
                 value={delNo}

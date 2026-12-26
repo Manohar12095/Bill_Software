@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Check, Copy, Download, FileText, Printer, X } from 'lucide-react';
 import type { PrintableDocument } from '@/lib/services/print-format';
 
@@ -12,6 +12,15 @@ interface PrintPreviewModalProps {
 export function PrintPreviewModal({ doc, onClose }: PrintPreviewModalProps) {
   const [tab, setTab] = useState<'formatted' | 'raw'>('formatted');
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!doc) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [doc, onClose]);
 
   if (!doc) return null;
 
@@ -32,7 +41,12 @@ export function PrintPreviewModal({ doc, onClose }: PrintPreviewModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs print:static print:bg-white print:p-0">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={doc.title}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs print:static print:bg-white print:p-0"
+    >
       <div className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl print:max-h-none print:border-0 print:shadow-none">
         {/* Toolbar (hidden during window.print) */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-4 py-3 print:hidden">
@@ -88,7 +102,7 @@ export function PrintPreviewModal({ doc, onClose }: PrintPreviewModalProps) {
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-200 hover:text-slate-700"
+              className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-200 hover:text-slate-900"
               aria-label="Close Print Preview"
             >
               <X className="h-4 w-4" />

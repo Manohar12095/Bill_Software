@@ -120,7 +120,7 @@ export async function GET(request: Request) {
         ),
       )
       .orderBy(desc(schema.salesBills.billDate), desc(schema.salesBills.billNo))
-      .limit(250);
+      .limit(1000);
 
     return NextResponse.json({ rows });
   } catch (err) {

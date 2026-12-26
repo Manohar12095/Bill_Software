@@ -290,8 +290,9 @@ export default function SalesBillingPage() {
         <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-4 xl:col-span-8">
           <div className="grid gap-3 sm:grid-cols-4 text-xs">
             <div>
-              <label className="font-semibold text-slate-700">Book Series</label>
+              <label htmlFor="sal-book" className="font-semibold text-slate-700">Book Series</label>
               <select
+                id="sal-book"
                 value={salBookCode}
                 onChange={(e) => setSalBookCode(Number(e.target.value))}
                 className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5"
@@ -305,8 +306,9 @@ export default function SalesBillingPage() {
               </select>
             </div>
             <div>
-              <label className="font-semibold text-slate-700">Bill No (Auto if blank)</label>
+              <label htmlFor="sal-billno" className="font-semibold text-slate-700">Bill No (Auto if blank)</label>
               <input
+                id="sal-billno"
                 value={billNo}
                 onChange={(e) => setBillNo(e.target.value)}
                 placeholder="Auto Next"
@@ -314,8 +316,9 @@ export default function SalesBillingPage() {
               />
             </div>
             <div>
-              <label className="font-semibold text-slate-700">Bill Date</label>
+              <label htmlFor="sal-billdate" className="font-semibold text-slate-700">Bill Date</label>
               <input
+                id="sal-billdate"
                 type="date"
                 value={billDate}
                 onChange={(e) => setBillDate(e.target.value)}
@@ -323,9 +326,10 @@ export default function SalesBillingPage() {
               />
             </div>
             <div>
-              <label className="font-semibold text-slate-700">Mode &amp; CST</label>
+              <label htmlFor="sal-mode" className="font-semibold text-slate-700">Mode &amp; CST</label>
               <div className="mt-1 flex gap-1.5">
                 <select
+                  id="sal-mode"
                   value={mode}
                   onChange={(e) => setMode(e.target.value as 'H' | 'C')}
                   className="flex-1 rounded-lg border border-slate-300 px-2 py-1.5"
@@ -334,6 +338,7 @@ export default function SalesBillingPage() {
                   <option value="C">Cash (C)</option>
                 </select>
                 <select
+                  aria-label="CST Interstate Flag"
                   value={cstBill}
                   onChange={(e) => setCstBill(e.target.value as 'Y' | 'N')}
                   className="w-20 rounded-lg border border-slate-300 px-2 py-1.5"
@@ -354,8 +359,9 @@ export default function SalesBillingPage() {
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="font-semibold text-slate-700">Sales Tax Preset</label>
+              <label htmlFor="sal-tax-preset" className="font-semibold text-slate-700">Sales Tax Preset</label>
               <select
+                id="sal-tax-preset"
                 onChange={(e) => {
                   const st = data.salesTaxes.find((t) => t.code === Number(e.target.value));
                   if (st) {
@@ -407,6 +413,7 @@ export default function SalesBillingPage() {
                       </td>
                       <td className="px-2.5 py-1.5">
                         <select
+                          aria-label={`Line ${idx + 1} Unit`}
                           value={line.cp}
                           onChange={(e) => updateLine(idx, { cp: e.target.value as 'C' | 'P' })}
                           className="w-full rounded border border-slate-300 px-2 py-1"
@@ -417,6 +424,7 @@ export default function SalesBillingPage() {
                       </td>
                       <td className="px-2.5 py-1.5">
                         <input
+                          aria-label={`Line ${idx + 1} Quantity`}
                           type="number"
                           min={1}
                           value={line.qty}
@@ -426,6 +434,7 @@ export default function SalesBillingPage() {
                       </td>
                       <td className="px-2.5 py-1.5">
                         <input
+                          aria-label={`Line ${idx + 1} Rate`}
                           type="number"
                           step="0.01"
                           value={line.rate}
@@ -439,14 +448,15 @@ export default function SalesBillingPage() {
                       <td className="px-2 py-1.5 text-center">
                         <button
                           type="button"
+                          aria-label={`Remove Line ${idx + 1}`}
                           onClick={() =>
                             setLines((prev) =>
                               prev.length > 1 ? prev.filter((_, i) => i !== idx) : prev,
                             )
                           }
-                          className="text-slate-400 hover:text-rose-600"
+                          className="text-slate-600 hover:text-rose-600"
                         >
-                          <Trash2 className="h-3.5 w-3.5" />
+                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
                       </td>
                     </tr>
@@ -468,8 +478,9 @@ export default function SalesBillingPage() {
           <div className="grid gap-4 border-t border-slate-200 pt-4 sm:grid-cols-2 text-xs">
             <div className="grid grid-cols-2 gap-2.5">
               <div>
-                <label className="font-semibold text-slate-700">Discount %</label>
+                <label htmlFor="sal-dis" className="font-semibold text-slate-700">Discount %</label>
                 <input
+                  id="sal-dis"
                   type="number"
                   step="0.01"
                   value={disr}
@@ -478,8 +489,9 @@ export default function SalesBillingPage() {
                 />
               </div>
               <div>
-                <label className="font-semibold text-slate-700">Packing</label>
+                <label htmlFor="sal-pack" className="font-semibold text-slate-700">Packing</label>
                 <input
+                  id="sal-pack"
                   type="number"
                   step="0.01"
                   value={packing}
@@ -488,8 +500,9 @@ export default function SalesBillingPage() {
                 />
               </div>
               <div>
-                <label className="font-semibold text-slate-700">VAT / CST %</label>
+                <label htmlFor="sal-vat" className="font-semibold text-slate-700">VAT / CST %</label>
                 <input
+                  id="sal-vat"
                   type="number"
                   step="0.01"
                   value={stPer}
@@ -498,8 +511,9 @@ export default function SalesBillingPage() {
                 />
               </div>
               <div>
-                <label className="font-semibold text-slate-700">Surcharge %</label>
+                <label htmlFor="sal-sc" className="font-semibold text-slate-700">Surcharge %</label>
                 <input
+                  id="sal-sc"
                   type="number"
                   step="0.01"
                   value={scPer}
@@ -508,8 +522,9 @@ export default function SalesBillingPage() {
                 />
               </div>
               <div>
-                <label className="font-semibold text-slate-700">Freight</label>
+                <label htmlFor="sal-frgt" className="font-semibold text-slate-700">Freight</label>
                 <input
+                  id="sal-frgt"
                   type="number"
                   step="0.01"
                   value={frgt}
@@ -580,11 +595,12 @@ export default function SalesBillingPage() {
                     </span>
                     <button
                       type="button"
+                      aria-label={`Print Bill #${b.billNo}`}
                       onClick={() => void loadForEdit(b.billNo, b.salBookCode, true)}
                       title="Print Bill"
-                      className="rounded p-1 text-slate-500 hover:bg-indigo-50 hover:text-indigo-700"
+                      className="rounded p-1 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700"
                     >
-                      <Printer className="h-3.5 w-3.5" />
+                      <Printer className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                     <button
                       type="button"
@@ -595,10 +611,11 @@ export default function SalesBillingPage() {
                     </button>
                     <button
                       type="button"
+                      aria-label={`Delete Bill #${b.billNo}`}
                       onClick={() => void handleDeleteBill(b.billNo, b.salBookCode)}
-                      className="rounded p-1 text-slate-400 hover:text-rose-600"
+                      className="rounded p-1 text-slate-600 hover:text-rose-600"
                     >
-                      <Trash2 className="h-3.5 w-3.5" />
+                      <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                   </div>
                 </div>

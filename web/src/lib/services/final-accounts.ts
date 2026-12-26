@@ -107,21 +107,25 @@ export async function computeFinalAccounts(
     dayBookAggs.map((a) => [a.code, { dr: round2(toNum(a.dr)), cr: round2(toNum(a.cr)) }]),
   );
 
+  const isFullFiscalYear = fromDate <= ctx.fiscalFromDate && toDate >= ctx.fiscalToDate;
+
   const accounts: AccountBalanceRow[] = mastersRows.map((m) => {
     const grp = m.groupCode ? groupMap.get(m.groupCode) : undefined;
     const sub = m.subGroupCode ? subMap.get(m.subGroupCode) : undefined;
     const agg = aggMap.get(m.code) ?? { dr: 0, cr: 0 };
 
-    // Use persisted tb_amount if date range covers full fiscal year and no day_book rows differ,
-    // or Cash A/C (code 1) uses day_tot closing cash
+    // Full FY uses SparkSoft's persisted Trial Balance summary (`Master.tb_amount`),
+    // while custom date sub-ranges aggregate `DayBook` + `day_tot` closing cash.
     let closingSigned: number;
-    if (m.code === 1 && latestDayTot[0]) {
+    if (isFullFiscalYear) {
+      closingSigned = round2(toNum(m.tbAmount));
+    } else if (m.code === 1 && latestDayTot[0]) {
       closingSigned = round2(toNum(latestDayTot[0].clCash));
     } else if (agg.dr > 0 || agg.cr > 0) {
       const op = (m.opBalDc === 'C' ? -1 : 1) * toNum(m.opBal);
       closingSigned = round2(op + agg.dr - agg.cr);
     } else {
-      closingSigned = round2(toNum(m.tbAmount) || (m.opBalDc === 'C' ? -1 : 1) * toNum(m.opBal));
+      closingSigned = round2((m.opBalDc === 'C' ? -1 : 1) * toNum(m.opBal));
     }
 
     const opSigned = round2((m.opBalDc === 'C' ? -1 : 1) * toNum(m.opBal));

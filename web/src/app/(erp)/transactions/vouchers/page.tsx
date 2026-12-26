@@ -243,8 +243,9 @@ export default function VouchersPage() {
             <div className="text-xs font-bold text-slate-800 uppercase">New Receipt Entry</div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="font-semibold text-slate-700">Receipt Date</label>
+                <label htmlFor="rec-date" className="font-semibold text-slate-700">Receipt Date</label>
                 <input
+                  id="rec-date"
                   type="date"
                   value={recDate}
                   onChange={(e) => setRecDate(e.target.value)}
@@ -252,8 +253,9 @@ export default function VouchersPage() {
                 />
               </div>
               <div>
-                <label className="font-semibold text-slate-700">Mode</label>
+                <label htmlFor="rec-mode" className="font-semibold text-slate-700">Mode</label>
                 <select
+                  id="rec-mode"
                   value={recMode}
                   onChange={(e) => setRecMode(e.target.value as 'C' | 'B' | 'Q')}
                   className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5"
@@ -273,8 +275,9 @@ export default function VouchersPage() {
                 />
               </div>
               <div className="col-span-2">
-                <label className="font-semibold text-slate-700">Debit Cash / Bank Account</label>
+                <label htmlFor="rec-debit-acct" className="font-semibold text-slate-700">Debit Cash / Bank Account</label>
                 <select
+                  id="rec-debit-acct"
                   value={debitCode}
                   onChange={(e) => setDebitCode(Number(e.target.value))}
                   className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5"
@@ -288,8 +291,9 @@ export default function VouchersPage() {
                 </select>
               </div>
               <div>
-                <label className="font-semibold text-slate-700">Amount (₹) *</label>
+                <label htmlFor="rec-amt" className="font-semibold text-slate-700">Amount (₹) *</label>
                 <input
+                  id="rec-amt"
                   type="number"
                   step="0.01"
                   required
@@ -299,8 +303,9 @@ export default function VouchersPage() {
                 />
               </div>
               <div>
-                <label className="font-semibold text-slate-700">Narration / Ref</label>
+                <label htmlFor="rec-part" className="font-semibold text-slate-700">Narration / Ref</label>
                 <input
+                  id="rec-part"
                   value={recPart}
                   onChange={(e) => setRecPart(e.target.value)}
                   placeholder="Optional ref..."
@@ -378,8 +383,9 @@ export default function VouchersPage() {
             <div className="text-xs font-bold text-slate-800 uppercase">New Payment Voucher</div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="font-semibold text-slate-700">Payment Date</label>
+                <label htmlFor="pay-date" className="font-semibold text-slate-700">Payment Date</label>
                 <input
+                  id="pay-date"
                   type="date"
                   value={payDate}
                   onChange={(e) => setPayDate(e.target.value)}
@@ -387,8 +393,9 @@ export default function VouchersPage() {
                 />
               </div>
               <div>
-                <label className="font-semibold text-slate-700">Mode</label>
+                <label htmlFor="pay-mode" className="font-semibold text-slate-700">Mode</label>
                 <select
+                  id="pay-mode"
                   value={payMode}
                   onChange={(e) => setPayMode(e.target.value as 'C' | 'B' | 'Q')}
                   className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5"
@@ -408,8 +415,9 @@ export default function VouchersPage() {
                 />
               </div>
               <div className="col-span-2">
-                <label className="font-semibold text-slate-700">Source Cash / Bank Account</label>
+                <label htmlFor="pay-bank-acct" className="font-semibold text-slate-700">Source Cash / Bank Account</label>
                 <select
+                  id="pay-bank-acct"
                   value={bankCode}
                   onChange={(e) => setBankCode(Number(e.target.value))}
                   className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5"
@@ -423,8 +431,9 @@ export default function VouchersPage() {
                 </select>
               </div>
               <div>
-                <label className="font-semibold text-slate-700">Amount (₹) *</label>
+                <label htmlFor="pay-amt" className="font-semibold text-slate-700">Amount (₹) *</label>
                 <input
+                  id="pay-amt"
                   type="number"
                   step="0.01"
                   required
@@ -434,8 +443,9 @@ export default function VouchersPage() {
                 />
               </div>
               <div>
-                <label className="font-semibold text-slate-700">Remarks</label>
+                <label htmlFor="pay-part" className="font-semibold text-slate-700">Remarks</label>
                 <input
+                  id="pay-part"
                   value={payPart}
                   onChange={(e) => setPayPart(e.target.value)}
                   className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5"

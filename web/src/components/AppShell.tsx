@@ -93,7 +93,7 @@ const NAV_GROUPS: NavGroup[] = [
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { data, loading, openLookup } = useErp();
+  const { data, loading, error, refresh, openLookup } = useErp();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [paletteQuery, setPaletteQuery] = useState('');
@@ -210,8 +210,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             onClick={() => setShortcutsOpen(true)}
             className="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-600 hover:bg-slate-50"
             title="Keyboard Shortcuts (Alt+H)"
+            aria-label="Keyboard Shortcuts"
           >
-            <Keyboard className="h-4 w-4" />
+            <Keyboard className="h-4 w-4" aria-hidden="true" />
           </button>
 
           <form action="/auth/signout" method="post">
@@ -244,7 +245,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     <button
                       type="button"
                       onClick={() => toggleGroup(group.title)}
-                      className="flex w-full items-center justify-between px-2 py-1 text-[11px] font-semibold tracking-wider text-slate-400 uppercase hover:text-slate-600"
+                      aria-expanded={!isCollapsed}
+                      className="flex w-full items-center justify-between px-2 py-1 text-[11px] font-semibold tracking-wider text-slate-600 uppercase hover:text-slate-900"
                     >
                       <span className="flex items-center gap-1.5">
                         <Icon className="h-3.5 w-3.5" />
@@ -299,12 +301,36 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {/* Main Content Canvas */}
         <main className="min-w-0 flex-1 p-4 sm:p-6">
           {loading && !data ? (
-            <div className="flex h-64 items-center justify-center">
+            <div className="flex h-64 items-center justify-center" role="status" aria-live="polite">
               <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-5 py-3 shadow-xs">
                 <div className="h-4 w-4 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent" />
                 <span className="text-sm font-medium text-slate-700">
                   Loading SparkSoft workspace...
                 </span>
+              </div>
+            </div>
+          ) : error && !data ? (
+            <div className="flex h-64 items-center justify-center" role="alert">
+              <div className="max-w-md rounded-xl border border-rose-200 bg-white p-5 shadow-xs space-y-3">
+                <div className="text-sm font-semibold text-rose-700">
+                  Could not load SparkSoft workspace
+                </div>
+                <p className="text-xs text-slate-600">{error}</p>
+                <div className="flex items-center gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => void refresh()}
+                    className="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
+                  >
+                    Retry
+                  </button>
+                  <Link
+                    href="/login?step=company"
+                    className="rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  >
+                    Switch Company / Sign In
+                  </Link>
+                </div>
               </div>
             </div>
           ) : (
@@ -315,12 +341,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Ctrl+K Command Palette */}
       {paletteOpen ? (
-        <div className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/55 pt-20 p-4 backdrop-blur-xs">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Quick Jump Command Palette"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/55 pt-20 p-4 backdrop-blur-xs"
+        >
           <div className="w-full max-w-xl overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl">
             <div className="flex items-center gap-2 border-b border-slate-200 px-3 py-2.5">
-              <Search className="h-4 w-4 text-slate-400" />
+              <Search className="h-4 w-4 text-slate-500" aria-hidden="true" />
               <input
                 autoFocus
+                aria-label="Jump to module or legacy VB form name"
                 value={paletteQuery}
                 onChange={(e) => setPaletteQuery(e.target.value)}
                 onKeyDown={(e) => {
@@ -334,10 +366,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               />
               <button
                 type="button"
+                aria-label="Close Command Palette"
                 onClick={() => setPaletteOpen(false)}
-                className="rounded p-1 text-slate-400 hover:text-slate-700"
+                className="rounded p-1 text-slate-600 hover:text-slate-900"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
             <div className="max-h-80 divide-y divide-slate-100 overflow-y-auto">
@@ -369,19 +402,25 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Keyboard Shortcuts Reference */}
       {shortcutsOpen ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="SparkSoft Rapid Keyboard Shortcuts"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4"
+        >
           <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-5 shadow-2xl">
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-              <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
-                <Keyboard className="h-4 w-4 text-indigo-600" />
+              <h2 className="flex items-center gap-2 text-sm font-bold text-slate-900">
+                <Keyboard className="h-4 w-4 text-indigo-600" aria-hidden="true" />
                 SparkSoft Rapid Keyboard Shortcuts
-              </h3>
+              </h2>
               <button
                 type="button"
+                aria-label="Close Keyboard Shortcuts"
                 onClick={() => setShortcutsOpen(false)}
-                className="text-slate-400 hover:text-slate-700"
+                className="text-slate-600 hover:text-slate-900"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
             <div className="mt-3 space-y-2 text-xs">

@@ -28,7 +28,7 @@ export async function GET(request: Request) {
           ),
         )
         .orderBy(desc(schema.consumptions.conDate), desc(schema.consumptions.conNo))
-        .limit(250);
+        .limit(1000);
       return NextResponse.json({ rows });
     }
 
@@ -42,7 +42,7 @@ export async function GET(request: Request) {
         ),
       )
       .orderBy(desc(schema.packings.packDate), desc(schema.packings.packNo))
-      .limit(250);
+      .limit(1000);
     return NextResponse.json({ rows });
   } catch (err) {
     return apiErrorResponse(err);

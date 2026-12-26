@@ -201,8 +201,9 @@ export default function DayBookPage() {
       {/* Filters */}
       <div className="flex flex-wrap items-end gap-3 rounded-xl border border-slate-200 bg-white p-3.5 text-xs">
         <div>
-          <label className="font-semibold text-slate-700">From Date</label>
+          <label htmlFor="db-from-date" className="font-semibold text-slate-700">From Date</label>
           <input
+            id="db-from-date"
             type="date"
             value={fromDate}
             onChange={(e) => setFromDate(e.target.value)}
@@ -210,8 +211,9 @@ export default function DayBookPage() {
           />
         </div>
         <div>
-          <label className="font-semibold text-slate-700">To Date</label>
+          <label htmlFor="db-to-date" className="font-semibold text-slate-700">To Date</label>
           <input
+            id="db-to-date"
             type="date"
             value={toDate}
             onChange={(e) => setToDate(e.target.value)}
@@ -219,8 +221,9 @@ export default function DayBookPage() {
           />
         </div>
         <div>
-          <label className="font-semibold text-slate-700">Voucher Type</label>
+          <label htmlFor="db-type-filter" className="font-semibold text-slate-700">Voucher Type</label>
           <select
+            id="db-type-filter"
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
             className="mt-1 block rounded-lg border border-slate-300 px-2.5 py-1.5"
@@ -329,6 +332,7 @@ export default function DayBookPage() {
           <div className="flex items-center justify-between">
             <span className="font-bold text-slate-800 uppercase">Balanced Journal Entry (`PL`)</span>
             <input
+              aria-label="Journal Voucher Date"
               type="date"
               value={jDate}
               onChange={(e) => setJDate(e.target.value)}
@@ -341,6 +345,7 @@ export default function DayBookPage() {
                 <div className="col-span-5">
                   <SearchSelect
                     lookupKind="accounts"
+                    placeholder={`Select Account Line ${idx + 1}...`}
                     value={l.code}
                     onChange={(c) =>
                       setJLines((p) => p.map((x, i) => (i === idx ? { ...x, code: c } : x)))
@@ -350,6 +355,7 @@ export default function DayBookPage() {
                 </div>
                 <div className="col-span-2">
                   <select
+                    aria-label={`Line ${idx + 1} Dr or Cr`}
                     value={l.dc}
                     onChange={(e) =>
                       setJLines((p) =>
@@ -364,6 +370,7 @@ export default function DayBookPage() {
                 </div>
                 <div className="col-span-2">
                   <input
+                    aria-label={`Line ${idx + 1} Amount`}
                     type="number"
                     step="0.01"
                     value={l.amount || ''}
@@ -378,6 +385,7 @@ export default function DayBookPage() {
                 </div>
                 <div className="col-span-3">
                   <input
+                    aria-label={`Line ${idx + 1} Narration`}
                     value={l.part}
                     onChange={(e) =>
                       setJLines((p) => p.map((x, i) => (i === idx ? { ...x, part: e.target.value } : x)))

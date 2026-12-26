@@ -140,8 +140,9 @@ export default function OutstandingPage() {
       {/* Filters & Ageing Summary */}
       <div className="grid gap-3 sm:grid-cols-6">
         <div className="rounded-xl border border-slate-200 bg-white p-3 text-xs">
-          <label className="font-semibold text-slate-700">As-of Date</label>
+          <label htmlFor="out-asof-date" className="font-semibold text-slate-700">As-of Date</label>
           <input
+            id="out-asof-date"
             type="date"
             value={asOfDate}
             onChange={(e) => setAsOfDate(e.target.value)}
@@ -149,8 +150,9 @@ export default function OutstandingPage() {
           />
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-3 text-xs">
-          <label className="font-semibold text-slate-700">Area Filter</label>
+          <label htmlFor="out-area-filter" className="font-semibold text-slate-700">Area Filter</label>
           <select
+            id="out-area-filter"
             value={areaCode}
             onChange={(e) => setAreaCode(e.target.value)}
             className="mt-1 w-full rounded border border-slate-300 px-2 py-1"
@@ -208,7 +210,7 @@ export default function OutstandingPage() {
                     <td className="px-3 py-2 text-right font-mono">₹{fmtMoney(p.ledgerBalanceAmt)}</td>
                     <td
                       className={`px-3 py-2 text-right font-mono ${
-                        Math.abs(p.unreconciledDiff) > 1 ? 'text-amber-700 font-semibold' : 'text-slate-400'
+                        Math.abs(p.unreconciledDiff) > 1 ? 'text-amber-700 font-semibold' : 'text-slate-600'
                       }`}
                     >
                       ₹{fmtMoney(p.unreconciledDiff)}

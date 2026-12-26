@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Search } from 'lucide-react';
 import { type LookupKind, useErp } from './ErpContext';
 
@@ -30,6 +30,19 @@ export function SearchSelect({
   const { openLookup } = useErp();
   const [filter, setFilter] = useState('');
   const [open, setOpen] = useState(false);
+  const triggerId = useId();
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onMouseDown = (e: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onMouseDown);
+    return () => document.removeEventListener('mousedown', onMouseDown);
+  }, [open]);
 
   const selected = useMemo(() => options.find((o) => o.value === value), [options, value]);
 
@@ -47,10 +60,12 @@ export function SearchSelect({
   }, [options, filter]);
 
   return (
-    <div className="relative">
+    <div ref={containerRef} className="relative">
       {label ? (
         <div className="mb-1 flex items-center justify-between">
-          <label className="text-xs font-semibold text-slate-700">{label}</label>
+          <label htmlFor={triggerId} className="text-xs font-semibold text-slate-700">
+            {label}
+          </label>
           {lookupKind ? (
             <button
               type="button"
@@ -64,7 +79,11 @@ export function SearchSelect({
       ) : null}
 
       <button
+        id={triggerId}
         type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={label || placeholder}
         onClick={() => {
           setFilter('');
           setOpen((v) => !v);
@@ -74,7 +93,7 @@ export function SearchSelect({
         <span className="truncate">
           {selected ? `#${selected.value} — ${selected.label}` : placeholder}
         </span>
-        <Search className="ml-2 h-3.5 w-3.5 shrink-0 text-slate-400" />
+        <Search className="ml-2 h-3.5 w-3.5 shrink-0 text-slate-500" aria-hidden="true" />
       </button>
 
       {open ? (
@@ -82,6 +101,7 @@ export function SearchSelect({
           <div className="border-b border-slate-100 p-2">
             <input
               autoFocus
+              aria-label={label ? `Search ${label}` : 'Search options'}
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
               onKeyDown={(e) => {
@@ -96,7 +116,7 @@ export function SearchSelect({
               className="w-full rounded border border-slate-200 px-2.5 py-1 text-xs outline-none focus:border-indigo-500"
             />
           </div>
-          <div className="max-h-56 divide-y divide-slate-100 overflow-y-auto">
+          <div role="listbox" aria-label={label || placeholder} className="max-h-56 divide-y divide-slate-100 overflow-y-auto">
             {filtered.length === 0 ? (
               <div className="p-3 text-center text-xs text-slate-500">No matches</div>
             ) : (
@@ -104,6 +124,8 @@ export function SearchSelect({
                 <button
                   key={opt.value}
                   type="button"
+                  role="option"
+                  aria-selected={opt.value === value}
                   onClick={() => {
                     onChange(opt.value);
                     setOpen(false);
@@ -113,7 +135,7 @@ export function SearchSelect({
                   }`}
                 >
                   <span className="truncate">{opt.label}</span>
-                  <span className="ml-2 shrink-0 font-mono text-[10px] text-slate-500">
+                  <span className="ml-2 shrink-0 font-mono text-[10px] text-slate-600">
                     #{opt.value}
                     {opt.meta ? ` • ${opt.meta}` : ''}
                   </span>

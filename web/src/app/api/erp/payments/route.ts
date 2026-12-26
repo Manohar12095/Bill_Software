@@ -20,7 +20,7 @@ export async function GET() {
         ),
       )
       .orderBy(desc(schema.payments.payDate), desc(schema.payments.id))
-      .limit(250);
+      .limit(1000);
     return NextResponse.json({ rows });
   } catch (err) {
     return apiErrorResponse(err);

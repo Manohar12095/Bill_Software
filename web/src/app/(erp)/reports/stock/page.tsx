@@ -189,8 +189,9 @@ export default function StockReportsPage() {
       {tab !== 'ledger' ? (
         <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 text-xs">
           <div className="flex flex-1 items-center gap-2">
-            <Search className="h-4 w-4 text-slate-400" />
+            <Search className="h-4 w-4 text-slate-500" aria-hidden="true" />
             <input
+              aria-label="Filter items by code, part no, or name"
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Filter items by code, part no, or name..."
@@ -200,6 +201,7 @@ export default function StockReportsPage() {
           {tab === 'fg' ? (
             <>
               <select
+                aria-label="Filter by stock category"
                 value={catCode}
                 onChange={(e) => setCatCode(e.target.value)}
                 className="rounded-lg border border-slate-300 px-2.5 py-1.5"
@@ -300,8 +302,9 @@ export default function StockReportsPage() {
         <div className="space-y-4">
           <div className="grid gap-3 rounded-xl border border-slate-200 bg-white p-4 text-xs sm:grid-cols-4">
             <div>
-              <label className="font-semibold text-slate-700">Stock Type</label>
+              <label htmlFor="stk-kind" className="font-semibold text-slate-700">Stock Type</label>
               <select
+                id="stk-kind"
                 value={ledgerKind}
                 onChange={(e) => {
                   const next = e.target.value as 'fg' | 'raw';

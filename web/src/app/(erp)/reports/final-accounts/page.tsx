@@ -160,8 +160,11 @@ export default function FinalAccountsPage() {
       {/* Closing Stock Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3.5 text-xs">
         <div className="flex items-center gap-2">
-          <span className="font-semibold text-slate-700">Closing Stock Valuation (`ClStk`): ₹</span>
+          <label htmlFor="clstk-val" className="font-semibold text-slate-700">
+            Closing Stock Valuation (`ClStk`): ₹
+          </label>
           <input
+            id="clstk-val"
             type="number"
             step="0.01"
             value={clStkInput}

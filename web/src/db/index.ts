@@ -1,6 +1,6 @@
 import { attachDatabasePool } from '@vercel/functions';
-import { drizzle } from 'drizzle-orm/postgres-js';
-import postgres from 'postgres';
+import { drizzle } from 'drizzle-orm/node-postgres';
+import { Pool } from 'pg';
 import * as schema from './schema';
 
 export type DbClient = ReturnType<typeof createDb>;
@@ -11,16 +11,20 @@ function createDb() {
     throw new Error('Missing DATABASE_URL environment variable.');
   }
 
-  const client = postgres(connectionString, {
-    prepare: false, // Required for Supabase PgBouncer Transaction pooler (port 6543)
+  const isLocal =
+    connectionString.includes('localhost') || connectionString.includes('127.0.0.1');
+
+  const pool = new Pool({
+    connectionString,
+    ssl: isLocal ? false : { rejectUnauthorized: false },
     max: 5,
-    idle_timeout: 20,
-    connect_timeout: 15,
+    idleTimeoutMillis: 20_000,
+    connectionTimeoutMillis: 15_000,
   });
 
-  attachDatabasePool(client);
+  attachDatabasePool(pool);
 
-  return drizzle(client, { schema });
+  return drizzle(pool, { schema });
 }
 
 let _db: DbClient | null = null;

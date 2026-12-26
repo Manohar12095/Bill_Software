@@ -151,8 +151,9 @@ export default function PartyLedgerPage() {
           />
         </div>
         <div>
-          <label className="font-semibold text-slate-700">From Date</label>
+          <label htmlFor="led-from-date" className="font-semibold text-slate-700">From Date</label>
           <input
+            id="led-from-date"
             type="date"
             value={fromDate}
             onChange={(e) => setFromDate(e.target.value)}
@@ -160,8 +161,9 @@ export default function PartyLedgerPage() {
           />
         </div>
         <div>
-          <label className="font-semibold text-slate-700">To Date</label>
+          <label htmlFor="led-to-date" className="font-semibold text-slate-700">To Date</label>
           <input
+            id="led-to-date"
             type="date"
             value={toDate}
             onChange={(e) => setToDate(e.target.value)}

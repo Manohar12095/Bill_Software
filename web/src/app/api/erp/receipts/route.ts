@@ -29,7 +29,7 @@ export async function GET(request: Request) {
         ),
       )
       .orderBy(desc(schema.receipts.recDate), desc(schema.receipts.recNo))
-      .limit(250);
+      .limit(1000);
     return NextResponse.json({ rows });
   } catch (err) {
     return apiErrorResponse(err);

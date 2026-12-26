@@ -173,6 +173,7 @@ export default function ProductionPage() {
             <div className="flex items-center justify-between">
               <span className="font-bold text-slate-800 uppercase">Record FG Packing</span>
               <input
+                aria-label="Packing Date"
                 type="date"
                 value={packDate}
                 onChange={(e) => setPackDate(e.target.value)}
@@ -194,8 +195,9 @@ export default function ProductionPage() {
                     />
                   </div>
                   <div className="col-span-3">
-                    <label className="text-[11px] font-medium text-slate-600">Cases</label>
+                    <label htmlFor={`pack-cases-${idx}`} className="text-[11px] font-medium text-slate-600">Cases</label>
                     <input
+                      id={`pack-cases-${idx}`}
                       type="number"
                       min={0}
                       value={l.cases}
@@ -208,8 +210,9 @@ export default function ProductionPage() {
                     />
                   </div>
                   <div className="col-span-3">
-                    <label className="text-[11px] font-medium text-slate-600">Loose Pcs</label>
+                    <label htmlFor={`pack-pcs-${idx}`} className="text-[11px] font-medium text-slate-600">Loose Pcs</label>
                     <input
+                      id={`pack-pcs-${idx}`}
                       type="number"
                       min={0}
                       value={l.pcs}
@@ -271,14 +274,15 @@ export default function ProductionPage() {
                       <td className="px-2 py-2">
                         <button
                           type="button"
+                          aria-label={`Reverse Packing #${p.packNo}`}
                           onClick={async () => {
                             if (!confirm(`Reverse Packing #${p.packNo}?`)) return;
                             await fetch(`/api/erp/packing?packNo=${p.packNo}`, { method: 'DELETE' });
                             await Promise.all([loadData(), refresh()]);
                           }}
-                          className="text-slate-400 hover:text-rose-600"
+                          className="text-slate-600 hover:text-rose-600"
                         >
-                          <Trash2 className="h-3.5 w-3.5" />
+                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
                       </td>
                     </tr>
@@ -294,6 +298,7 @@ export default function ProductionPage() {
             <div className="flex items-center justify-between">
               <span className="font-bold text-slate-800 uppercase">Raw Material Issue / Consumption</span>
               <input
+                aria-label="Consumption Date"
                 type="date"
                 value={conDate}
                 onChange={(e) => setConDate(e.target.value)}
@@ -315,8 +320,9 @@ export default function ProductionPage() {
                     />
                   </div>
                   <div className="col-span-3">
-                    <label className="text-[11px] font-medium text-slate-600">Qty</label>
+                    <label htmlFor={`con-qty-${idx}`} className="text-[11px] font-medium text-slate-600">Qty</label>
                     <input
+                      id={`con-qty-${idx}`}
                       type="number"
                       step="0.001"
                       value={l.qty}
@@ -329,8 +335,9 @@ export default function ProductionPage() {
                     />
                   </div>
                   <div className="col-span-3">
-                    <label className="text-[11px] font-medium text-slate-600">Rate</label>
+                    <label htmlFor={`con-rate-${idx}`} className="text-[11px] font-medium text-slate-600">Rate</label>
                     <input
+                      id={`con-rate-${idx}`}
                       type="number"
                       step="0.01"
                       value={l.rate}

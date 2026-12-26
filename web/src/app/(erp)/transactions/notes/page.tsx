@@ -156,8 +156,9 @@ export default function NotesAndReturnsPage() {
 
           <div className="space-y-3">
             <div>
-              <label className="font-semibold text-slate-700">Note Date</label>
+              <label htmlFor="note-date" className="font-semibold text-slate-700">Note Date</label>
               <input
+                id="note-date"
                 type="date"
                 value={noteDate}
                 onChange={(e) => setNoteDate(e.target.value)}
@@ -179,8 +180,9 @@ export default function NotesAndReturnsPage() {
               options={partyOptions}
             />
             <div>
-              <label className="font-semibold text-slate-700">Amount (₹)</label>
+              <label htmlFor="note-amt" className="font-semibold text-slate-700">Amount (₹)</label>
               <input
+                id="note-amt"
                 type="number"
                 step="0.01"
                 required
@@ -190,8 +192,9 @@ export default function NotesAndReturnsPage() {
               />
             </div>
             <div>
-              <label className="font-semibold text-slate-700">Particulars / Reason</label>
+              <label htmlFor="note-part" className="font-semibold text-slate-700">Particulars / Reason</label>
               <input
+                id="note-part"
                 value={part}
                 onChange={(e) => setPart(e.target.value)}
                 className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5"
